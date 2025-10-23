@@ -5,8 +5,39 @@ import {
     mockSearchHistory,
     mockSavedSearches
 } from '@/data/searchMockData';
+import { mockAuthResponse } from '@/data/mockData';
 
 export const handlers = [
+    // Authentication endpoints
+    http.post('/auth/login', async ({ request }) => {
+        const body = (await request.json()) as { email: string; password: string };
+
+        // Simulate authentication failure for specific credentials
+        if (body.email === 'fail@example.com' || body.password === 'wrongpassword') {
+            return HttpResponse.json({ message: 'Invalid credentials' }, { status: 401 });
+        }
+
+        return HttpResponse.json(mockAuthResponse);
+    }),
+
+    http.post('/auth/register', async ({ request }) => {
+        const body = (await request.json()) as { name: string; email: string; password: string };
+
+        // Simulate registration failure for existing email
+        if (body.email === 'exists@example.com') {
+            return HttpResponse.json({ message: 'Email already exists' }, { status: 409 });
+        }
+
+        return HttpResponse.json(mockAuthResponse);
+    }),
+
+    http.post('/auth/refresh', () => {
+        return HttpResponse.json(mockAuthResponse);
+    }),
+
+    http.post('/auth/logout', () => {
+        return HttpResponse.json({ success: true });
+    }),
     // Search endpoint
     http.get('/api/search', ({ request }) => {
         const url = new URL(request.url);

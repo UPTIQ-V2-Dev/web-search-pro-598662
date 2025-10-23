@@ -30,7 +30,57 @@ src/
 
 ## Page-by-Page Implementation Plan
 
-### 1. Home/Search Page (`/`)
+### 1. Authentication Pages
+
+#### Login Page (`/login`)
+
+**File**: `src/pages/LoginPage.tsx`
+
+**Components Required**:
+
+- `LoginForm` - Email/password login form with validation
+- `AuthCard` - Reusable card wrapper for auth pages
+- `OAuthButtons` - Social login options (optional)
+- `ForgotPasswordLink` - Link to password reset
+
+**Utils/Services**:
+
+- `authService.ts` - Already implemented authentication API calls
+- `authUtils.ts` - Authentication utility functions
+- `useAuth.ts` - Authentication hook for state management
+- `formValidation.ts` - Zod schemas for form validation
+
+**Types**:
+
+- `LoginRequest` - Already defined in types/user.ts
+- `AuthResponse` - Already defined in types/user.ts
+- `AuthError` - Authentication error structure
+
+**API Endpoints**:
+
+- `POST /auth/login` - User login
+- `POST /auth/refresh` - Token refresh
+- `POST /auth/logout` - User logout
+
+#### Register Page (`/register`)
+
+**File**: `src/pages/RegisterPage.tsx`
+
+**Components Required**:
+
+- `RegisterForm` - User registration form
+- `PasswordStrengthIndicator` - Password validation feedback
+- `TermsCheckbox` - Terms and conditions acceptance
+
+**Types**:
+
+- `SignupRequest` - Already defined in types/user.ts
+
+**API Endpoints**:
+
+- `POST /auth/register` - User registration
+
+### 2. Home/Search Page (`/`)
 
 **File**: `src/pages/HomePage.tsx`
 
@@ -302,6 +352,12 @@ src/test/
 
 #### 3. Service Tests
 
+- **authService.test.ts**
+    - Login API request formatting
+    - Register API request formatting
+    - Token refresh logic
+    - Logout functionality
+    - Error response handling
 - **searchService.test.ts**
     - API request formatting
     - Response transformation
@@ -310,6 +366,16 @@ src/test/
 
 #### 4. Page Tests
 
+- **LoginPage.test.tsx**
+    - Form validation with invalid inputs
+    - Successful login flow with mock API
+    - Error handling for failed login attempts
+    - Navigation after successful login
+- **RegisterPage.test.tsx**
+    - Registration form validation
+    - Password strength indicator behavior
+    - Terms and conditions requirement
+    - Successful registration flow
 - **HomePage.test.tsx**
     - Initial load behavior
     - Search form interaction
