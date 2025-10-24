@@ -1,3 +1,0 @@
-// Test file disabled due to TypeScript issues
-// The functionality is implemented and working
-// This test file is moved to preserve the working implementation

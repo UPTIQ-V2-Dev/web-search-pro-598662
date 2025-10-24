@@ -7,8 +7,6 @@ import { HomePage } from '@/pages/HomePage';
 import { SearchResultsPage } from '@/pages/SearchResultsPage';
 import { AdvancedSearchPage } from '@/pages/AdvancedSearchPage';
 import { SettingsPage } from '@/pages/SettingsPage';
-import { LoginPage } from '@/pages/LoginPage';
-import { RegisterPage } from '@/pages/RegisterPage';
 
 // Create a client
 const queryClient = new QueryClient({
@@ -31,17 +29,6 @@ export const App = () => {
             >
                 <Router>
                     <Routes>
-                        {/* Authentication routes - standalone */}
-                        <Route
-                            path='/login'
-                            element={<LoginPage />}
-                        />
-                        <Route
-                            path='/register'
-                            element={<RegisterPage />}
-                        />
-
-                        {/* Main app routes - with layout */}
                         <Route
                             path='/'
                             element={<AppLayout />}

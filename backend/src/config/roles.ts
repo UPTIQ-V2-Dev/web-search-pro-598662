@@ -1,8 +1,8 @@
 import { Role } from '../generated/prisma/index.js';
 
 const allRoles = {
-    [Role.USER]: ['search', 'manageOwnSearches'],
-    [Role.ADMIN]: ['getUsers', 'manageUsers', 'search', 'manageOwnSearches']
+    [Role.USER]: [],
+    [Role.ADMIN]: ['getUsers', 'manageUsers']
 };
 
 export const roles = Object.keys(allRoles);
